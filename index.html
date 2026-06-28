@@ -1,0 +1,542 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ayoub le GOAiT — Formateur IA | Génération digitAi</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+:root {
+  --purple: #534AB7;
+  --purple-dark: #3C3489;
+  --purple-light: #EEEDFE;
+  --purple-xlight: #F5F4FE;
+  --amber: #EF9F27;
+  --amber-light: #FFF4DE;
+  --text: #1A1A2E;
+  --text-muted: #6B6B7B;
+  --text-hint: #A0A0B0;
+  --bg: #F7F6FF;
+  --surface: #FFFFFF;
+  --border: rgba(83,74,183,0.1);
+  --radius: 16px;
+  --radius-sm: 10px;
+}
+
+html { scroll-behavior: smooth; }
+body {
+  font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.6;
+}
+
+/* ── NAV ── */
+nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+  background: rgba(255,255,255,0.92);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--border);
+  padding: 14px 24px;
+  display: flex; align-items: center; justify-content: space-between;
+}
+.nav-brand {
+  display: flex; align-items: center; gap: 10px;
+  font-size: 15px; font-weight: 700; color: var(--purple);
+  text-decoration: none;
+}
+.nav-brand-dot {
+  width: 8px; height: 8px; border-radius: 50%;
+  background: var(--amber); flex-shrink: 0;
+  animation: pulse 2s infinite;
+}
+@keyframes pulse {
+  0%,100% { opacity:1; transform: scale(1); }
+  50% { opacity:.6; transform: scale(1.3); }
+}
+.nav-cta {
+  background: var(--purple); color: #fff;
+  border: none; border-radius: var(--radius-sm);
+  padding: 9px 18px; font-size: 13px; font-weight: 600;
+  cursor: pointer; text-decoration: none;
+  transition: background .2s;
+}
+.nav-cta:hover { background: var(--purple-dark); }
+.nav-links { display: flex; gap: 24px; }
+.nav-links a { font-size: 13px; color: var(--text-muted); text-decoration: none; }
+.nav-links a:hover { color: var(--purple); }
+
+/* ── HERO ── */
+.hero {
+  min-height: 100vh;
+  background: linear-gradient(160deg, #2A2170 0%, #534AB7 50%, #7F77DD 100%);
+  display: flex; flex-direction: column;
+  align-items: center; justify-content: center;
+  text-align: center;
+  padding: 100px 24px 60px;
+  position: relative; overflow: hidden;
+}
+.hero::before {
+  content: '';
+  position: absolute; inset: 0;
+  background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.03'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+}
+.hero-badge {
+  display: inline-flex; align-items: center; gap: 8px;
+  background: rgba(255,255,255,0.12); border: 1px solid rgba(255,255,255,0.2);
+  border-radius: 20px; padding: 6px 16px; font-size: 12px;
+  color: rgba(255,255,255,0.9); margin-bottom: 24px;
+  backdrop-filter: blur(8px);
+}
+.hero-flag { font-size: 16px; }
+.hero-name {
+  font-size: clamp(36px, 6vw, 64px);
+  font-weight: 800; color: #fff;
+  letter-spacing: -1px; line-height: 1.1;
+  margin-bottom: 8px;
+}
+.hero-name span { color: var(--amber); }
+.hero-title {
+  font-size: clamp(16px, 2.5vw, 22px);
+  color: rgba(255,255,255,0.75);
+  font-weight: 400; margin-bottom: 20px;
+}
+.hero-desc {
+  font-size: 15px; color: rgba(255,255,255,0.65);
+  max-width: 520px; margin: 0 auto 36px;
+  line-height: 1.8;
+}
+.hero-actions { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+.btn-primary {
+  background: var(--amber); color: var(--text);
+  border: none; border-radius: var(--radius-sm);
+  padding: 14px 28px; font-size: 15px; font-weight: 700;
+  cursor: pointer; text-decoration: none; display: inline-flex;
+  align-items: center; gap: 8px; transition: all .2s;
+}
+.btn-primary:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(239,159,39,0.4); }
+.btn-ghost {
+  background: rgba(255,255,255,0.1); color: #fff;
+  border: 1.5px solid rgba(255,255,255,0.3);
+  border-radius: var(--radius-sm); padding: 14px 28px;
+  font-size: 15px; font-weight: 600; cursor: pointer;
+  text-decoration: none; display: inline-flex;
+  align-items: center; gap: 8px; transition: all .2s;
+  backdrop-filter: blur(8px);
+}
+.btn-ghost:hover { background: rgba(255,255,255,0.2); }
+.hero-stats {
+  display: flex; gap: 40px; justify-content: center;
+  margin-top: 52px; flex-wrap: wrap;
+}
+.hero-stat { text-align: center; }
+.hero-stat-val {
+  font-size: 28px; font-weight: 800; color: #fff;
+  display: block; line-height: 1;
+}
+.hero-stat-val span { color: var(--amber); }
+.hero-stat-lbl { font-size: 12px; color: rgba(255,255,255,0.55); margin-top: 4px; }
+.hero-scroll {
+  position: absolute; bottom: 28px; left: 50%; transform: translateX(-50%);
+  color: rgba(255,255,255,0.4); font-size: 12px;
+  display: flex; flex-direction: column; align-items: center; gap: 4px;
+  animation: bounce 2s infinite;
+}
+@keyframes bounce { 0%,100% { transform: translateX(-50%) translateY(0); } 50% { transform: translateX(-50%) translateY(6px); } }
+
+/* ── SECTIONS COMMUNES ── */
+.section { padding: 80px 24px; max-width: 900px; margin: 0 auto; }
+.section-label {
+  font-size: 11px; font-weight: 700; color: var(--amber);
+  text-transform: uppercase; letter-spacing: 2px; margin-bottom: 12px;
+}
+.section-title {
+  font-size: clamp(22px, 4vw, 36px);
+  font-weight: 700; color: var(--text); margin-bottom: 12px;
+  line-height: 1.2;
+}
+.section-sub { font-size: 15px; color: var(--text-muted); max-width: 540px; }
+
+/* ── À PROPOS ── */
+#apropos { background: var(--surface); }
+#apropos .section { display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: center; }
+.about-avatar {
+  width: 100%; aspect-ratio: 1;
+  border-radius: var(--radius);
+  background: linear-gradient(135deg, var(--purple-light), var(--purple));
+  display: flex; align-items: center; justify-content: center;
+  font-size: 80px; max-width: 320px;
+  position: relative;
+}
+.about-avatar::after {
+  content: '';
+  position: absolute; inset: -6px;
+  border-radius: 22px;
+  border: 2px dashed rgba(83,74,183,0.3);
+  animation: spin-slow 20s linear infinite;
+}
+@keyframes spin-slow { to { transform: rotate(360deg); } }
+.about-tag {
+  display: inline-flex; align-items: center; gap: 6px;
+  background: var(--amber-light); color: #7a4a00;
+  border-radius: 20px; padding: 5px 14px;
+  font-size: 12px; font-weight: 600; margin-bottom: 16px;
+}
+.about-text { font-size: 15px; color: var(--text-muted); line-height: 1.8; margin-bottom: 24px; }
+.about-pills { display: flex; flex-wrap: wrap; gap: 8px; }
+.pill {
+  background: var(--purple-light); color: var(--purple-dark);
+  border-radius: 20px; padding: 6px 14px; font-size: 12px; font-weight: 600;
+}
+
+/* ── PROJETS ── */
+#projets { background: var(--bg); }
+.projects-grid { display: grid; gap: 20px; margin-top: 48px; }
+.project-card {
+  background: var(--surface);
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius);
+  padding: 28px;
+  display: grid; grid-template-columns: auto 1fr auto;
+  gap: 20px; align-items: start;
+  transition: all .25s ease;
+  position: relative; overflow: hidden;
+  text-decoration: none; color: inherit;
+}
+.project-card::before {
+  content: '';
+  position: absolute; top: 0; left: 0; right: 0; height: 3px;
+  background: linear-gradient(90deg, var(--purple), var(--amber));
+  transform: scaleX(0); transform-origin: left;
+  transition: transform .3s ease;
+}
+.project-card:hover { border-color: var(--purple); transform: translateY(-4px); box-shadow: 0 12px 40px rgba(83,74,183,0.15); }
+.project-card:hover::before { transform: scaleX(1); }
+.project-num {
+  width: 48px; height: 48px; border-radius: var(--radius-sm);
+  background: var(--purple-light); color: var(--purple);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 20px; font-weight: 800; flex-shrink: 0;
+}
+.project-info {}
+.project-tag {
+  font-size: 11px; font-weight: 700; color: var(--amber);
+  text-transform: uppercase; letter-spacing: 1px; margin-bottom: 6px;
+}
+.project-name { font-size: 18px; font-weight: 700; color: var(--text); margin-bottom: 8px; }
+.project-desc { font-size: 14px; color: var(--text-muted); line-height: 1.6; margin-bottom: 12px; }
+.project-tech { display: flex; flex-wrap: wrap; gap: 6px; }
+.tech-badge {
+  background: var(--purple-xlight); color: var(--purple);
+  border-radius: 6px; padding: 3px 10px; font-size: 11px; font-weight: 600;
+}
+.project-link {
+  display: flex; align-items: center; justify-content: center;
+  width: 40px; height: 40px; border-radius: var(--radius-sm);
+  background: var(--purple-light); color: var(--purple);
+  border: none; cursor: pointer; flex-shrink: 0;
+  transition: all .2s; text-decoration: none; font-size: 16px;
+}
+.project-link:hover { background: var(--purple); color: #fff; }
+
+/* ── COMPÉTENCES ── */
+#competences { background: var(--surface); }
+.skills-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px; margin-top: 48px; }
+.skill-card {
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 20px;
+}
+.skill-icon { font-size: 24px; margin-bottom: 10px; }
+.skill-name { font-size: 14px; font-weight: 700; color: var(--text); margin-bottom: 4px; }
+.skill-level { font-size: 12px; color: var(--text-muted); margin-bottom: 10px; }
+.skill-bar-bg { height: 4px; background: var(--border); border-radius: 2px; }
+.skill-bar { height: 4px; background: linear-gradient(90deg, var(--purple), var(--amber)); border-radius: 2px; transition: width 1s ease; }
+
+/* ── CONTACT ── */
+#contact {
+  background: linear-gradient(135deg, var(--purple-dark), var(--purple));
+  text-align: center;
+}
+#contact .section { max-width: 600px; }
+#contact .section-title { color: #fff; }
+#contact .section-sub { color: rgba(255,255,255,0.7); margin: 0 auto 32px; }
+.contact-links { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+.contact-btn {
+  display: inline-flex; align-items: center; gap: 8px;
+  background: rgba(255,255,255,0.12); color: #fff;
+  border: 1.5px solid rgba(255,255,255,0.25); border-radius: var(--radius-sm);
+  padding: 12px 20px; font-size: 14px; font-weight: 600;
+  text-decoration: none; transition: all .2s;
+}
+.contact-btn:hover { background: rgba(255,255,255,0.22); }
+.contact-btn.primary-c { background: var(--amber); color: var(--text); border-color: var(--amber); }
+.contact-btn.primary-c:hover { transform: translateY(-2px); box-shadow: 0 6px 20px rgba(239,159,39,0.4); }
+
+/* ── FOOTER ── */
+footer {
+  background: #12102A; padding: 24px;
+  text-align: center; font-size: 12px; color: rgba(255,255,255,0.3);
+}
+footer span { color: var(--amber); }
+
+/* ── RESPONSIVE ── */
+@media (max-width: 680px) {
+  #apropos .section { grid-template-columns: 1fr; gap: 32px; }
+  .about-avatar { max-width: 180px; margin: 0 auto; }
+  .hero-stats { gap: 24px; }
+  .project-card { grid-template-columns: 1fr; }
+  .project-link { width: auto; padding: 8px 16px; }
+  .nav-links { display: none; }
+}
+
+/* ── ANIMATION ENTRÉE ── */
+@keyframes fadeUp { from { opacity:0; transform:translateY(24px); } to { opacity:1; transform:translateY(0); } }
+.fade-up { opacity: 0; animation: fadeUp .6s ease forwards; }
+.delay-1 { animation-delay: .1s; }
+.delay-2 { animation-delay: .2s; }
+.delay-3 { animation-delay: .3s; }
+.delay-4 { animation-delay: .4s; }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a class="nav-brand" href="#accueil">
+    <div class="nav-brand-dot"></div>
+    Ayoub le GOAiT
+  </a>
+  <div class="nav-links">
+    <a href="#apropos">À propos</a>
+    <a href="#projets">Projets</a>
+    <a href="#competences">Compétences</a>
+    <a href="#contact">Contact</a>
+  </div>
+  <a class="nav-cta" href="#contact">Me contacter</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="accueil">
+  <div class="hero-badge">
+    <span class="hero-flag">🇧🇯</span>
+    Formateur IA — Parakou, Bénin · Afrique de l'Ouest
+  </div>
+  <h1 class="hero-name fade-up">Ayoub <span>le GOAiT</span></h1>
+  <p class="hero-title fade-up delay-1">Formateur & Éducateur en Intelligence Artificielle</p>
+  <p class="hero-desc fade-up delay-2">
+    Je démocratise l'accès à l'IA pour les jeunes d'Afrique francophone. 
+    Fondateur de <strong style="color:rgba(255,255,255,0.9)">Génération digitAi</strong>, 
+    je forme des débutantes à maîtriser les outils IA dans leur vie quotidienne et professionnelle.
+  </p>
+  <div class="hero-actions fade-up delay-3">
+    <a class="btn-primary" href="#projets">
+      <i class="ti ti-folder-open"></i> Voir mes projets
+    </a>
+    <a class="btn-ghost" href="#contact">
+      <i class="ti ti-message-circle"></i> Me contacter
+    </a>
+  </div>
+  <div class="hero-stats fade-up delay-4">
+    <div class="hero-stat">
+      <span class="hero-stat-val">7<span>K+</span></span>
+      <div class="hero-stat-lbl">Abonnés Facebook</div>
+    </div>
+    <div class="hero-stat">
+      <span class="hero-stat-val">3</span>
+      <div class="hero-stat-lbl">Projets portfolio IA</div>
+    </div>
+    <div class="hero-stat">
+      <span class="hero-stat-val">6<span>+</span></span>
+      <div class="hero-stat-lbl">Outils IA maîtrisés</div>
+    </div>
+    <div class="hero-stat">
+      <span class="hero-stat-val">1<span>an</span></span>
+      <div class="hero-stat-lbl">d'autodidaxie IA</div>
+    </div>
+  </div>
+  <div class="hero-scroll">
+    <i class="ti ti-chevron-down"></i>
+    Défiler
+  </div>
+</section>
+
+<!-- À PROPOS -->
+<section id="apropos">
+  <div class="section">
+    <div class="about-avatar">🧠</div>
+    <div>
+      <div class="about-tag"><i class="ti ti-user-check"></i> Mon histoire</div>
+      <div class="section-label">À propos</div>
+      <h2 class="section-title">De zéro à formateur IA<br>en autodidaxie</h2>
+      <p class="about-text">
+        Diplômé en Finance, Comptabilité et Audit (SYSCOHADA), j'ai découvert l'IA par curiosité et je me suis formé seul, depuis Parakou au Bénin. Aujourd'hui je gère <strong>Génération digitAi</strong> — une initiative éducative francophone qui aide les jeunes Africains à prendre en main les outils d'intelligence artificielle pour construire leur avenir professionnel.
+      </p>
+      <p class="about-text">
+        Ma conviction : l'IA n'est pas réservée aux ingénieurs. N'importe quelle femme à Cotonou, Abidjan ou Dakar peut apprendre à l'utiliser pour booster son activité — si elle est bien accompagnée.
+      </p>
+      <div class="about-pills">
+        <span class="pill">🎓 Autodidacte IA</span>
+        <span class="pill">📱 Facebook 7K abonnés</span>
+        <span class="pill">🌍 Afrique francophone</span>
+        <span class="pill">💡 Prompt Engineering</span>
+        <span class="pill">🤖 Claude · ChatGPT · Gemini</span>
+        <span class="pill">⚙️ Make.com · MCP</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROJETS -->
+<section id="projets" style="background: var(--bg); padding: 80px 24px;">
+  <div style="max-width:900px;margin:0 auto">
+    <div class="section-label">Projets Portfolio</div>
+    <h2 class="section-title">3 outils IA créés pour<br>les femmes débutantes</h2>
+    <p class="section-sub">Chaque projet est une application web fonctionnelle, connectée à l'API Claude en temps réel — conçue pour être accessible à des femmes sans aucune expérience en IA.</p>
+
+    <div class="projects-grid" style="margin-top:40px">
+
+      <!-- PROJET 1 -->
+      <div class="project-card">
+        <div class="project-num">01</div>
+        <div class="project-info">
+          <div class="project-tag">Prompt Engineering · UX</div>
+          <div class="project-name">Générateur de Prompts IA pour Débutantes</div>
+          <div class="project-desc">Application interactive permettant à n'importe quelle femme de générer un prompt optimisé prêt à copier dans ChatGPT ou Claude, en 3 clics. 6 catégories : CV, Business Plan, Marketing, Communication, Finance, Formation. Résultats personnalisés selon le contexte africain francophone.</div>
+          <div class="project-tech">
+            <span class="tech-badge">HTML/CSS/JS</span>
+            <span class="tech-badge">Claude API</span>
+            <span class="tech-badge">Prompt Engineering</span>
+            <span class="tech-badge">UX Débutantes</span>
+          </div>
+        </div>
+        <!-- Remplace le # par ton lien Netlify -->
+        <a class="project-link" href="#" target="_blank" title="Voir le projet">
+          <i class="ti ti-arrow-up-right"></i>
+        </a>
+      </div>
+
+      <!-- PROJET 2 -->
+      <div class="project-card">
+        <div class="project-num">02</div>
+        <div class="project-info">
+          <div class="project-tag">Évaluation · Personnalisation IA</div>
+          <div class="project-name">Quiz Interactif — Quel est mon niveau en IA ?</div>
+          <div class="project-desc">Quiz de 10 questions à réponses corrigées en temps réel, avec calcul de score pondéré et génération automatique d'une feuille de route personnalisée via l'API Claude. Trois niveaux détectés : Débutante, En Progression, Intermédiaire. Idéal pour diagnostiquer le profil d'une apprenante avant une formation.</div>
+          <div class="project-tech">
+            <span class="tech-badge">HTML/CSS/JS</span>
+            <span class="tech-badge">Claude API</span>
+            <span class="tech-badge">Scoring logique</span>
+            <span class="tech-badge">Feuille de route IA</span>
+          </div>
+        </div>
+        <!-- Remplace le # par ton lien Netlify -->
+        <a class="project-link" href="#" target="_blank" title="Voir le projet">
+          <i class="ti ti-arrow-up-right"></i>
+        </a>
+      </div>
+
+      <!-- PROJET 3 -->
+      <div class="project-card">
+        <div class="project-num">03</div>
+        <div class="project-info">
+          <div class="project-tag">Formation guidée · Pédagogie</div>
+          <div class="project-name">Guide interactif — Mes 5 Premiers Pas avec l'IA</div>
+          <div class="project-desc">Parcours pédagogique progressif en 5 étapes pour accompagner une débutante de zéro jusqu'à sa première tâche concrète avec l'IA. Chaque étape contient une explication simple, une analogie du quotidien africain, et un exercice pratique corrigé en temps réel par Claude. Certificat de complétion généré automatiquement à la fin.</div>
+          <div class="project-tech">
+            <span class="tech-badge">HTML/CSS/JS</span>
+            <span class="tech-badge">Claude API</span>
+            <span class="tech-badge">Stepper UX</span>
+            <span class="tech-badge">Certificat IA</span>
+          </div>
+        </div>
+        <!-- Remplace le # par ton lien Netlify -->
+        <a class="project-link" href="#" target="_blank" title="Voir le projet">
+          <i class="ti ti-arrow-up-right"></i>
+        </a>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- COMPÉTENCES -->
+<section id="competences" style="background: var(--surface); padding: 80px 24px;">
+  <div style="max-width:900px;margin:0 auto">
+    <div class="section-label">Compétences</div>
+    <h2 class="section-title">Outils & expertises IA</h2>
+    <p class="section-sub">Maîtrisés en autodidaxie, appliqués à l'éducation francophone africaine.</p>
+
+    <div class="skills-grid">
+      <div class="skill-card">
+        <div class="skill-icon">🤖</div>
+        <div class="skill-name">LLM & IA Conversationnels</div>
+        <div class="skill-level">Claude · ChatGPT · Gemini · DeepSeek</div>
+        <div class="skill-bar-bg"><div class="skill-bar" style="width:88%"></div></div>
+      </div>
+      <div class="skill-card">
+        <div class="skill-icon">✍️</div>
+        <div class="skill-name">Prompt Engineering</div>
+        <div class="skill-level">Méthode RPCF · Techniques avancées</div>
+        <div class="skill-bar-bg"><div class="skill-bar" style="width:82%"></div></div>
+      </div>
+      <div class="skill-card">
+        <div class="skill-icon">🎨</div>
+        <div class="skill-name">IA Créative</div>
+        <div class="skill-level">Midjourney · Leonardo · Canva AI · Ideogram</div>
+        <div class="skill-bar-bg"><div class="skill-bar" style="width:75%"></div></div>
+      </div>
+      <div class="skill-card">
+        <div class="skill-icon">🎬</div>
+        <div class="skill-name">IA Vidéo & Audio</div>
+        <div class="skill-level">HeyGen · D-ID · ElevenLabs · Kling</div>
+        <div class="skill-bar-bg"><div class="skill-bar" style="width:70%"></div></div>
+      </div>
+      <div class="skill-card">
+        <div class="skill-icon">⚙️</div>
+        <div class="skill-name">Automatisation IA</div>
+        <div class="skill-level">Make.com · MCP · Dify.ai</div>
+        <div class="skill-bar-bg"><div class="skill-bar" style="width:65%"></div></div>
+      </div>
+      <div class="skill-card">
+        <div class="skill-icon">💻</div>
+        <div class="skill-name">Développement assisté IA</div>
+        <div class="skill-level">HTML/CSS/JS · API Anthropic · Claude Code</div>
+        <div class="skill-bar-bg"><div class="skill-bar" style="width:60%"></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact" style="background: linear-gradient(135deg, var(--purple-dark), var(--purple)); padding: 80px 24px; text-align:center;">
+  <div style="max-width:600px;margin:0 auto">
+    <div class="section-label" style="color:rgba(239,159,39,0.9)">Contact</div>
+    <h2 class="section-title" style="color:#fff">Travaillons ensemble</h2>
+    <p style="font-size:15px;color:rgba(255,255,255,0.7);max-width:440px;margin:0 auto 36px;line-height:1.8">
+      Tu recrutes un formateur IA passionné par l'Afrique francophone ? Je suis disponible pour discuter de ta mission.
+    </p>
+    <div class="contact-links">
+      <a class="contact-btn primary-c" href="mailto:TON_EMAIL@gmail.com">
+        <i class="ti ti-mail"></i> Envoyer un email
+      </a>
+      <a class="contact-btn" href="https://www.facebook.com/AyoubLeGOAiT" target="_blank">
+        <i class="ti ti-brand-facebook"></i> Facebook
+      </a>
+      <a class="contact-btn" href="https://wa.me/TON_NUMERO" target="_blank">
+        <i class="ti ti-brand-whatsapp"></i> WhatsApp
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  Fait avec ❤️ depuis Parakou, Bénin · <span>Génération digitAi</span> · Ayoub le GOAiT · 2025
+</footer>
+
+</body>
+</html>
